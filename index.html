@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manishraj Kannan | DevSecOps Engineer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #0f0f0f;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b8b8b8;
+            --text-tertiary: #999;
+            --text-muted: #666;
+            --border-color: #1a1a1a;
+            --border-light: #222;
+            --accent: #e8e8e8;
+            --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-glow: rgba(102, 126, 234, 0.4);
+            --decoration-opacity: 0.15;
+        }
+
+        body.light-mode {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --text-primary: #0a0a0a;
+            --text-secondary: #333;
+            --text-tertiary: #555;
+            --text-muted: #888;
+            --border-color: #e0e0e0;
+            --border-light: #d0d0d0;
+            --accent: #0a0a0a;
+            --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-glow: rgba(102, 126, 234, 0.2);
+            --decoration-opacity: 0.08;
+        }
+
+        body {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* ── Cursor glow ── */
+        .cursor-glow {
+            position: fixed;
+            width: 320px; height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+        }
+
+        /* ── Particle canvas ── */
+        #particle-canvas {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ── Scroll reveal ── */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+        .reveal-left {
+            opacity: 0; transform: translateX(-40px);
+            transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .reveal-left.revealed { opacity: 1; transform: translateX(0); }
+
+        /* ── Typewriter cursor ── */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px; height: 0.75em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-text-fill-color: initial;
+            margin-left: 6px;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+            position: relative; top: -0.05em;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+        /* ── Active nav ── */
+        .nav-links a.active-section::after { width: 100%; }
+
+        /* ── Section eyebrow ── */
+        .section-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px; color: rgba(102,126,234,0.7);
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 16px; display: block;
+        }
+
+        /* ── Glow divider ── */
+        .glow-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(102,126,234,0.5), transparent);
+            margin: 0; border: none;
+        }
+
+        /* ── Stat counters ── */
+        .hero-stats {
+            display: flex; gap: 48px;
+            margin-top: 60px; padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            animation: fadeInUp 1s ease-out 0.5s both;
+            flex-wrap: wrap;
+        }
+        .stat-item { display: flex; flex-direction: column; gap: 4px; }
+        .stat-number {
+            font-size: 34px; font-weight: 600;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 12px; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* ── Magnetic ── */
+        .magnetic-wrap { display: inline-block; }
+
+        /* ── Tech decorations ── */
+        .tech-decoration {
+            position: fixed; pointer-events: none;
+            opacity: var(--decoration-opacity); z-index: 1;
+            transition: opacity 0.5s ease;
+        }
+        .tech-decoration.code-bracket {
+            font-size: 120px; font-weight: 100; color: var(--text-muted);
+        }
+        .decoration-1 { top: 15%; left: 5%; }
+        .decoration-2 { top: 35%; right: 8%; }
+        .decoration-3 { top: 55%; left: 3%; }
+        .decoration-4 { top: 75%; right: 5%; }
+        .decoration-5 { top: 90%; left: 10%; }
+
+        /* ── Container ── */
+        .container {
+            max-width: 1400px; margin: 0 auto;
+            padding: 0 40px; position: relative; z-index: 2;
+        }
+
+        /* ── Header ── */
+        header {
+            padding: 28px 0; position: fixed; width: 100%; top: 0; z-index: 100;
+            background: rgba(10,10,10,0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: transform 0.3s ease, background-color 0.5s ease;
+        }
+        body.light-mode header { background: rgba(255,255,255,0.95); }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1400px; margin: 0 auto; padding: 0 40px 0 20px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--text-primary) 0%, rgba(102,126,234,0.9) 50%, var(--text-primary) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .nav-links {
+            display: flex; gap: 36px;
+            list-style: none; align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-primary); text-decoration: none;
+            font-size: 14px; transition: all 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .theme-toggle {
+            width: 58px; height: 30px; background: var(--border-light);
+            border-radius: 16px; position: relative; cursor: pointer;
+            transition: all 0.3s; border: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 8px;
+        }
+        .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+        .theme-toggle-slider {
+            width: 22px; height: 22px; background: var(--accent);
+            border-radius: 50%; position: absolute; top: 3px; left: 4px;
+            transition: transform 0.5s cubic-bezier(0.68,-0.55,0.265,1.55);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .theme-icon { width: 14px; height: 14px; transition: opacity 0.3s, transform 0.3s; }
+        .sun-icon { opacity: 0; transform: rotate(90deg); }
+        .moon-icon { opacity: 1; transform: rotate(0deg); }
+        body.light-mode .sun-icon { opacity: 1; transform: rotate(0deg); }
+        body.light-mode .moon-icon { opacity: 0; transform: rotate(-90deg); }
+        body.light-mode .theme-toggle-slider { transform: translateX(28px); }
+
+        .github-link {
+            display: flex; align-items: center; gap: 8px;
+            padding: 7px 18px; border: 1px solid var(--border-light);
+            border-radius: 4px; transition: all 0.3s; text-decoration: none;
+            color: var(--text-primary); font-size: 14px;
+        }
+        .github-link:hover { border-color: var(--accent); }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding-top: 120px; padding-bottom: 80px; position: relative; overflow: hidden;
+        }
+        .hero-content h1 {
+            font-size: clamp(52px, 7.5vw, 110px);
+            font-weight: 400; line-height: 1.05; letter-spacing: -2px;
+            margin-bottom: 40px; animation: fadeInUp 1s ease-out;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-tertiary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-content h1 span:not(.typewriter-cursor) { display: block; line-height: 1.05; }
+        #typewriter-line3 { display: inline; }
+
+        .hero-role {
+            font-size: clamp(13px, 1.4vw, 16px); color: var(--text-muted);
+            margin-bottom: 24px; text-transform: uppercase; letter-spacing: 3px;
+            animation: fadeInUp 1s ease-out 0.1s both;
+        }
+        .hero-tagline {
+            font-size: clamp(17px, 1.8vw, 22px); color: var(--text-tertiary);
+            margin-bottom: 52px; max-width: 640px; line-height: 1.7;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        .hero-tagline strong { color: var(--text-secondary); font-weight: 500; }
+
+        .cta-buttons {
+            display: flex; gap: 18px;
+            animation: fadeInUp 1s ease-out 0.4s both; flex-wrap: wrap;
+        }
+        .cta-button {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 15px 36px; background: transparent;
+            border: 1px solid var(--accent); color: var(--accent);
+            text-decoration: none; font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+        }
+        .cta-button::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--accent-gradient);
+            transition: left 0.4s cubic-bezier(0.4,0,0.2,1); z-index: -1;
+        }
+        .cta-button:hover::before { left: 0; }
+        .cta-button:hover {
+            border-color: transparent; color: white;
+            transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow);
+        }
+        .cta-button.primary {
+            background: var(--accent-gradient); color: white;
+            border-color: transparent; box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .cta-button.primary::before { background: linear-gradient(135deg,#764ba2 0%,#667eea 100%); }
+        .cta-button.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px var(--accent-glow); }
+
+        /* ── Sections ── */
+        section { padding: 80px 0; }
+
+        .section-title {
+            font-size: clamp(30px, 4.5vw, 60px); font-weight: 400;
+            letter-spacing: -1px; margin-bottom: 60px;
+            position: relative; display: inline-block;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -10px; left: 0;
+            width: 50px; height: 3px;
+            background: var(--accent-gradient); border-radius: 2px;
+        }
+
+        /* ── About ── */
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: start;
+        }
+        .about-text { font-size: 17px; line-height: 1.85; color: var(--text-secondary); }
+        .about-text p { margin-bottom: 22px; }
+        .about-text p:last-child { margin-bottom: 0; }
+
+        .about-sidebar {
+            display: flex; flex-direction: column; gap: 16px;
+        }
+        .sidebar-card {
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05); border-radius: 12px;
+            padding: 24px; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+        }
+        body.light-mode .sidebar-card { background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); }
+        .sidebar-card:hover { border-color: rgba(102,126,234,0.3); box-shadow: 0 8px 32px rgba(102,126,234,0.1); }
+        .sidebar-card h4 {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+            color: rgba(102,126,234,0.8); margin-bottom: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .sidebar-tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .sidebar-tag {
+            font-size: 13px; color: var(--text-tertiary);
+            padding: 5px 12px; border: 1px solid var(--border-light);
+            border-radius: 20px; transition: all 0.3s;
+        }
+        .sidebar-tag:hover { border-color: rgba(102,126,234,0.4); color: var(--text-secondary); }
+
+        /* ── Skills ── */
+        .skills-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.5s ease;
+        }
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        }
+        .skill-category {
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05); border-radius: 12px;
+            padding: 28px; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+        }
+        body.light-mode .skill-category { background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); }
+        .skill-category:hover {
+            transform: translateY(-4px);
+            border-color: rgba(102,126,234,0.3);
+            box-shadow: 0 12px 40px rgba(102,126,234,0.12);
+        }
+        .skill-category h4 {
+            font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
+            color: rgba(102,126,234,0.8); margin-bottom: 18px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+        .skill-tag {
+            padding: 7px 14px; background: rgba(102,126,234,0.08);
+            border: 1px solid rgba(102,126,234,0.18); border-radius: 20px;
+            font-size: 13px; color: var(--text-secondary);
+            transition: all 0.3s ease; cursor: default;
+        }
+        .skill-tag:hover { background: rgba(102,126,234,0.18); border-color: rgba(102,126,234,0.4); transform: translateY(-2px); }
+
+        /* ── Experience ── */
+        .experience-block {
+            display: grid; gap: 0;
+        }
+        .experience-item {
+            border-left: 2px solid var(--border-light);
+            padding: 0 0 52px 36px; position: relative;
+        }
+        .experience-item:last-child { padding-bottom: 0; }
+        .experience-item::before {
+            content: ''; position: absolute; left: -7px; top: 4px;
+            width: 12px; height: 12px;
+            background: var(--accent-gradient); border-radius: 50%;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+        .exp-header { margin-bottom: 6px; }
+        .exp-role { font-size: 20px; font-weight: 500; color: var(--text-primary); }
+        .exp-company {
+            font-size: 14px; color: rgba(102,126,234,0.8);
+            font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px;
+            margin-top: 4px; margin-bottom: 20px;
+        }
+        .exp-responsibilities {
+            list-style: none; display: flex; flex-direction: column; gap: 10px;
+        }
+        .exp-responsibilities li {
+            font-size: 15px; color: var(--text-secondary);
+            padding-left: 18px; position: relative; line-height: 1.6;
+        }
+        .exp-responsibilities li::before {
+            content: '—'; position: absolute; left: 0;
+            color: rgba(102,126,234,0.5); font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Projects ── */
+        .projects-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 32px;
+        }
+        .project-item {
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05); border-radius: 16px;
+            padding: 36px; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            display: flex; flex-direction: column; position: relative; overflow: hidden;
+        }
+        body.light-mode .project-item { background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); }
+        .project-item::before {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(102,126,234,0.08) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .project-item:hover::before { opacity: 1; }
+        .project-item:hover {
+            border-color: rgba(102,126,234,0.35); transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(102,126,234,0.18);
+        }
+        .project-tag {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 14px; font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .project-item h3 { font-size: 21px; font-weight: 500; margin-bottom: 14px; color: var(--text-primary); }
+        .project-item p { color: var(--text-tertiary); font-size: 14px; line-height: 1.65; flex-grow: 1; }
+        .project-arch {
+            margin: 18px 0; padding: 16px;
+            background: rgba(102,126,234,0.05);
+            border: 1px solid rgba(102,126,234,0.15); border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace; font-size: 12px;
+            color: rgba(102,126,234,0.7); line-height: 1.8;
+        }
+        .project-tech {
+            display: flex; flex-wrap: wrap; gap: 7px;
+            margin-top: 20px; padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .tech-badge {
+            padding: 4px 11px; background: rgba(102,126,234,0.08);
+            border: 1px solid rgba(102,126,234,0.18); border-radius: 12px;
+            font-size: 12px; color: var(--text-muted); transition: all 0.3s ease;
+        }
+        .tech-badge:hover { background: rgba(102,126,234,0.18); border-color: rgba(102,126,234,0.4); transform: translateY(-2px); }
+
+        /* ── Earlier projects ── */
+        .earlier-projects { margin-top: 72px; }
+        .earlier-projects-title {
+            font-size: 18px; font-weight: 400; color: var(--text-muted);
+            margin-bottom: 32px; padding-top: 48px;
+            border-top: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .earlier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; }
+        .earlier-item {
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px; padding: 24px;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+        }
+        body.light-mode .earlier-item { background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.04); }
+        .earlier-item:hover { border-color: rgba(102,126,234,0.2); transform: translateY(-3px); }
+        .earlier-item h4 { font-size: 16px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 8px; }
+        .earlier-item p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+        .earlier-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+        .earlier-tech span {
+            font-size: 11px; color: var(--text-muted);
+            padding: 3px 10px; border: 1px solid var(--border-light); border-radius: 10px;
+        }
+
+        /* ── Education ── */
+        .education-grid { display: grid; gap: 24px; }
+        .education-item {
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05); border-radius: 12px;
+            padding: 28px; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+        }
+        body.light-mode .education-item { background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); }
+        .education-item::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 0;
+            background: var(--accent-gradient); transition: height 0.4s ease;
+        }
+        .education-item:hover { transform: translateX(6px); border-color: rgba(102,126,234,0.3); box-shadow: 0 8px 32px rgba(102,126,234,0.12); }
+        .education-item:hover::before { height: 100%; }
+        .education-item h4 { font-size: 17px; font-weight: 500; margin-bottom: 6px; color: var(--text-primary); }
+        .education-item .school { font-size: 14px; color: var(--text-tertiary); margin-bottom: 10px; }
+        .education-item .details { display: flex; gap: 20px; font-size: 13px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+        /* ── Contact ── */
+        .contact-section { text-align: center; padding: 140px 0; }
+        .contact-section h2 { font-size: clamp(36px, 5.5vw, 72px); margin-bottom: 20px; }
+        .contact-sub { font-size: 17px; color: var(--text-tertiary); margin-bottom: 52px; }
+        .contact-links { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .contact-item { display: flex; flex-direction: column; gap: 10px; }
+        .contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+        .contact-link { font-size: clamp(17px, 2.5vw, 26px); color: var(--text-primary); text-decoration: none; transition: opacity 0.3s; }
+        .contact-link:hover { opacity: 0.6; }
+
+        footer { padding: 36px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+        .social-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 18px; }
+        .social-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; font-size: 13px; }
+        .social-links a:hover { color: var(--text-primary); }
+
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+        @media (max-width: 1100px) {
+            .about-grid { grid-template-columns: 1fr; gap: 48px; }
+            .about-sidebar { flex-direction: row; flex-wrap: wrap; }
+            .sidebar-card { flex: 1; min-width: 240px; }
+        }
+        @media (max-width: 968px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .earlier-grid { grid-template-columns: 1fr; }
+            .nav-links { gap: 18px; font-size: 13px; }
+            .container { padding: 0 20px; }
+            nav { padding: 0 20px; }
+            .github-link span { display: none; }
+            .contact-links { flex-direction: column; gap: 28px; }
+            .tech-decoration { display: none; }
+            .hero-stats { gap: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <div class="tech-decoration decoration-1 code-bracket">&lt;/&gt;</div>
+    <div class="tech-decoration decoration-2">
+        <svg width="180" height="180" viewBox="0 0 200 200">
+            <circle cx="40" cy="40" r="3" fill="currentColor"/>
+            <circle cx="160" cy="40" r="3" fill="currentColor"/>
+            <circle cx="40" cy="160" r="3" fill="currentColor"/>
+            <circle cx="160" cy="160" r="3" fill="currentColor"/>
+            <line x1="40" y1="40" x2="160" y2="40" stroke="currentColor" stroke-width="2"/>
+            <line x1="40" y1="40" x2="40" y2="160" stroke="currentColor" stroke-width="2"/>
+            <line x1="160" y1="40" x2="160" y2="160" stroke="currentColor" stroke-width="2"/>
+            <line x1="40" y1="160" x2="160" y2="160" stroke="currentColor" stroke-width="2"/>
+            <line x1="100" y1="0" x2="100" y2="200" stroke="currentColor" stroke-width="1"/>
+            <line x1="0" y1="100" x2="200" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="tech-decoration decoration-3 code-bracket">{ }</div>
+    <div class="tech-decoration decoration-4">
+        <svg width="140" height="140" viewBox="0 0 150 150">
+            <path d="M75 10 L140 75 L75 140 L10 75 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="75" cy="75" r="18" stroke="currentColor" stroke-width="2" fill="none"/>
+            <line x1="75" y1="57" x2="75" y2="10" stroke="currentColor" stroke-width="1"/>
+            <line x1="75" y1="93" x2="75" y2="140" stroke="currentColor" stroke-width="1"/>
+            <line x1="57" y1="75" x2="10" y2="75" stroke="currentColor" stroke-width="1"/>
+            <line x1="93" y1="75" x2="140" y2="75" stroke="currentColor" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="tech-decoration decoration-5 code-bracket">[ ]</div>
+
+    <header>
+        <nav>
+            <a href="#" class="logo" style="text-decoration:none;" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">MANISHRAJ KANNAN</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <div class="theme-toggle" id="themeToggle">
+                        <div class="theme-toggle-slider">
+                            <svg class="theme-icon moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                            </svg>
+                            <svg class="theme-icon sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="position:absolute;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="https://github.com/Manishrajkannan" target="_blank" class="github-link">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    <span>GitHub</span>
+                </a></li>
+                <li><a href="https://www.linkedin.com/in/manishraj-kannan/" target="_blank" class="github-link">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ═══ HERO ═══ -->
+        <section class="hero">
+            <canvas id="particle-canvas"></canvas>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-role">DevSecOps Engineer &nbsp;·&nbsp; Azure Cloud &nbsp;·&nbsp; Security Automation</div>
+                    <h1>
+                        <span id="typewriter-line1"></span>
+                        <span id="typewriter-line2"></span>
+                        <span id="typewriter-line3"></span><span class="typewriter-cursor" id="tw-cursor"></span>
+                    </h1>
+                    <p class="hero-tagline">
+                        Engineering <strong>secure cloud infrastructure</strong> on Microsoft Azure.
+                        Specialising in identity management, security automation, and
+                        <strong>production-grade DevSecOps</strong> workflows.
+                    </p>
+                    <div class="cta-buttons">
+                        <span class="magnetic-wrap">
+                            <a href="#contact" class="cta-button primary magnetic-btn">Get In Touch</a>
+                        </span>
+                        <span class="magnetic-wrap">
+                            <a href="#projects" class="cta-button magnetic-btn">
+                                View Projects
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                            </a>
+                        </span>
+                        <span class="magnetic-wrap">
+                            <a href="https://www.linkedin.com/in/manishraj-kannan/" target="_blank" class="cta-button magnetic-btn">
+                                LinkedIn
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                            </a>
+                        </span>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="5" data-suffix="+">0</span>
+                            <span class="stat-label">Production Deployments</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="10" data-suffix="+">0</span>
+                            <span class="stat-label">Azure Services Used</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="3" data-suffix="+">0</span>
+                            <span class="stat-label">Automation Solutions Built</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="4" data-suffix="+">0</span>
+                            <span class="stat-label">Security Projects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ ABOUT ═══ -->
+        <section id="about">
+            <div class="container">
+                <span class="section-eyebrow reveal">// 01 — profile</span>
+                <h2 class="section-title reveal">About</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p class="reveal" style="transition-delay:0.05s;">
+                            I'm a DevSecOps Engineer focused on building secure, scalable, and automated cloud solutions on Microsoft Azure. My work spans Azure infrastructure, identity and access management, cloud security, and automation, with hands-on experience implementing Microsoft Entra ID, Privileged Identity Management (PIM), Microsoft Intune, Microsoft Sentinel, Azure Automation, and Global Secure Access in production environments.
+                        </p>
+                        <p class="reveal" style="transition-delay:0.1s;">
+                            I enjoy solving infrastructure and security challenges through automation, designing reliable cloud architectures, and streamlining operational workflows with PowerShell and Azure services. Beyond security operations, I develop practical internal tools using PowerApps, SQL, JavaScript, and Power BI to improve efficiency, visibility, and day-to-day administration. My approach is simple: build secure systems by design, automate repetitive processes, and deliver cloud solutions that are resilient, maintainable, and ready for production.
+                        </p>
+                    </div>
+                    <div class="about-sidebar">
+                        <div class="sidebar-card reveal" style="transition-delay:0.1s;">
+                            <h4>Focus Areas</h4>
+                            <div class="sidebar-tag-list">
+                                <span class="sidebar-tag">Azure Infrastructure</span>
+                                <span class="sidebar-tag">Cloud Security</span>
+                                <span class="sidebar-tag">IAM / PIM</span>
+                                <span class="sidebar-tag">Security Automation</span>
+                                <span class="sidebar-tag">Identity Management</span>
+                            </div>
+                        </div>
+                        <div class="sidebar-card reveal" style="transition-delay:0.15s;">
+                            <h4>Current Role</h4>
+                            <div class="sidebar-tag-list">
+                                <span class="sidebar-tag">DevSecOps Engineer</span>
+                                <span class="sidebar-tag">Horizon56</span>
+                                <span class="sidebar-tag">Chennai, India</span>
+                            </div>
+                        </div>
+                        <div class="sidebar-card reveal" style="transition-delay:0.2s;">
+                            <h4>Approach</h4>
+                            <div class="sidebar-tag-list">
+                                <span class="sidebar-tag">Security by Design</span>
+                                <span class="sidebar-tag">Automate First</span>
+                                <span class="sidebar-tag">Zero Trust</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="glow-divider">
+
+        <!-- ═══ SKILLS ═══ -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <span class="section-eyebrow reveal">// 02 — technical skills</span>
+                <h2 class="section-title reveal">Skills</h2>
+                <div class="skills-grid">
+                    <!-- Row 1: the 3 fuller cards -->
+                    <div class="skill-category reveal" style="transition-delay:0.05s;">
+                        <h4>Cloud — Microsoft Azure</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Azure Networking</span>
+                            <span class="skill-tag">Azure Infrastructure</span>
+                            <span class="skill-tag">Azure Storage Accounts</span>
+                            <span class="skill-tag">Azure DevOps</span>
+                        </div>
+                    </div>
+                    <div class="skill-category reveal" style="transition-delay:0.1s;">
+                        <h4>Identity & Security</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Microsoft Entra ID</span>
+                            <span class="skill-tag">IAM & PIM</span>
+                            <span class="skill-tag">Microsoft Intune</span>
+                            <span class="skill-tag">Microsoft Sentinel</span>
+                            <span class="skill-tag">Global Secure Access</span>
+                            <span class="skill-tag">Sprinto</span>
+                            <span class="skill-tag">RDP Security</span>
+                            <span class="skill-tag">SonarQube</span>
+                        </div>
+                    </div>
+                    <div class="skill-category reveal" style="transition-delay:0.15s;">
+                        <h4>Development & Tooling</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PowerApps</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Python</span>
+                        </div>
+                    </div>
+                    <!-- Row 2: the 3 lighter cards -->
+                    <div class="skill-category reveal" style="transition-delay:0.2s;">
+                        <h4>Automation</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PowerShell</span>
+                            <span class="skill-tag">Azure Automation</span>
+                        </div>
+                    </div>
+                    <div class="skill-category reveal" style="transition-delay:0.25s;">
+                        <h4>Visualization</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">Dashboards</span>
+                        </div>
+                    </div>
+                    <div class="skill-category reveal" style="transition-delay:0.3s;">
+                        <h4>Operating Systems</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Windows</span>
+                            <span class="skill-tag">Linux</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ EXPERIENCE ═══ -->
+        <section id="experience">
+            <div class="container">
+                <span class="section-eyebrow reveal">// 03 — experience</span>
+                <h2 class="section-title reveal">Experience</h2>
+                <div class="experience-block">
+                    <div class="experience-item reveal-left" style="transition-delay:0.1s;">
+                        <div class="exp-header">
+                            <div class="exp-role">Jr. DevSecOps Engineer</div>
+                            <div class="exp-company">Horizon56 &nbsp;·&nbsp; Chennai, India &nbsp;·&nbsp; 2024 – Present</div>
+                        </div>
+                        <ul class="exp-responsibilities">
+                            <li>Built a production PowerApps application to manage the entire SQL-backed environment database — handling new customer onboarding and environment configuration without direct SQL access.</li>
+                            <li>Conducted security operations across Microsoft Sentinel, Intune, Entra ID, and Sprinto — covering threat monitoring, compliance tracking, and identity governance.</li>
+                            <li>Managed IAM, PIM, RDP policies, and Global Secure Access across the organisation, including full BYOD device onboarding and work app setup for all employees.</li>
+                            <li>Architected and deployed a cloud security dashboard from scratch — frontend, backend, and data pipeline — with Azure Blob Storage as the data layer fed by Azure Automation runbooks on a 24-hour schedule.</li>
+                            <li>Resolved a storage account firewall constraint blocking Automation Accounts from Blob Storage by designing a Hybrid Worker Group with a dedicated VM, VNet, and private endpoint — deployed twice across POC and production without compromising security posture.</li>
+                            <li>Delivered a Power BI security dashboard on top of the same storage backend, with a 3-hour refresh cycle for near real-time visibility.</li>
+                            <li>Optimised infrastructure costs by scheduling the Hybrid Worker VM to run only during active automation windows, keeping it idle otherwise.</li>
+                            <li>Built a PowerShell script to clean stale credentials — WAM tokens, Azure CLI secrets, session tokens, and browser auth remnants — scoped to a single VM, resource group, or full subscription, recovering affected VMs from active attack paths.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="glow-divider">
+
+        <!-- ═══ PROJECTS ═══ -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <span class="section-eyebrow reveal">// 04 — projects</span>
+                <h2 class="section-title reveal">Projects</h2>
+                <div class="projects-grid">
+
+                    <div class="project-item reveal" style="transition-delay:0.05s;">
+                        <div class="project-tag">Azure • Automation • Security</div>
+                        <h3>Enterprise Security Monitoring Platform</h3>
+                        <p>Built a complete cloud security monitoring pipeline that automates data collection, centralises reporting, and surfaces insights through Power BI dashboards.</p>
+                        <div class="project-arch">
+Azure Automation → PowerShell Runbooks
+→ Azure Blob Storage → Custom Backend
+→ Security Dashboard → Power BI
+                        </div>
+                        <p>Scheduled execution handles collection automatically. Storage acts as the data layer feeding both a custom backend and direct Power BI reporting, giving security teams visibility without manual exports.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Azure Automation</span>
+                            <span class="tech-badge">PowerShell</span>
+                            <span class="tech-badge">Azure Blob Storage</span>
+                            <span class="tech-badge">Power BI</span>
+                        </div>
+                    </div>
+
+                    <div class="project-item reveal" style="transition-delay:0.1s;">
+                        <div class="project-tag">Azure • Networking • Infrastructure</div>
+                        <h3>Azure Hybrid Runbook Infrastructure</h3>
+                        <p>Solved a real production constraint: storage firewalls configured for selected networks were blocking Automation Account communication with Blob Storage.</p>
+                        <p style="margin-top:12px;">Designed and deployed a Hybrid Worker solution using a dedicated Azure VM, virtual network, and private endpoint connectivity — maintaining full firewall policy without reducing security posture. Successfully delivered across both POC and production environments.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Hybrid Runbook Worker</span>
+                            <span class="tech-badge">Azure VM</span>
+                            <span class="tech-badge">Virtual Network</span>
+                            <span class="tech-badge">Private Endpoints</span>
+                            <span class="tech-badge">Storage Firewall</span>
+                        </div>
+                    </div>
+
+                    <div class="project-item reveal" style="transition-delay:0.15s;">
+                        <div class="project-tag">PowerShell • Security • Automation</div>
+                        <h3>Enterprise Credential Cleanup Automation</h3>
+                        <p>Built a PowerShell automation framework to remediate stale authentication artifacts across Azure virtual machines at scale.</p>
+                        <p style="margin-top:12px;">Supports three execution scopes — single VM, resource group, or full subscription — and cleans WAM tokens, Azure CLI credentials, session tokens, and browser authentication remnants. Reduces credential exposure and narrows attack paths across the environment.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">PowerShell</span>
+                            <span class="tech-badge">Azure VMs</span>
+                            <span class="tech-badge">Credential Management</span>
+                            <span class="tech-badge">Security Hardening</span>
+                        </div>
+                    </div>
+
+                    <div class="project-item reveal" style="transition-delay:0.2s;">
+                        <div class="project-tag">PowerApps • SQL • Internal Tooling</div>
+                        <h3>Production Environment Management Portal</h3>
+                        <p>Built a production PowerApps application to replace direct SQL modifications for environment administration tasks.</p>
+                        <p style="margin-top:12px;">Provides a controlled interface for managing environments, onboarding customers, and administering production configuration — eliminating the risk of manual database changes and giving non-technical teams safe access to operations they previously couldn't perform without developer involvement.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">PowerApps</span>
+                            <span class="tech-badge">SQL</span>
+                            <span class="tech-badge">Production</span>
+                        </div>
+                    </div>
+
+                    <div class="project-item reveal" style="transition-delay:0.25s;">
+                        <div class="project-tag">Power BI • Azure • Reporting</div>
+                        <h3>Power BI Security Dashboard</h3>
+                        <p>Created Power BI dashboards backed by Azure Blob Storage, enabling automated security reporting on a consistent refresh cycle.</p>
+                        <p style="margin-top:12px;">Automation runs every 24 hours to push updated data to Blob Storage. Power BI refreshes every 3 hours, ensuring dashboards stay current without manual intervention. Gives security and leadership teams a live view of the environment's posture.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Power BI</span>
+                            <span class="tech-badge">Azure Blob Storage</span>
+                            <span class="tech-badge">Scheduled Automation</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Earlier Projects -->
+                <div class="earlier-projects">
+                    <div class="earlier-projects-title reveal">// Earlier Work</div>
+                    <div class="earlier-grid">
+                        <div class="earlier-item reveal" style="transition-delay:0.05s;">
+                            <h4>Chat with PDF — AI Document Assistant</h4>
+                            <p>Conversational PDF query system using NLP and LangChain to extract contextual answers from documents.</p>
+                            <div class="earlier-tech">
+                                <span>Python</span><span>Streamlit</span><span>LangChain</span><span>NLP</span>
+                            </div>
+                        </div>
+                        <div class="earlier-item reveal" style="transition-delay:0.1s;">
+                            <h4>Asset Management Application</h4>
+                            <p>Mobile asset tracking application with real-time updates built on FlutterFlow and Firebase.</p>
+                            <div class="earlier-tech">
+                                <span>FlutterFlow</span><span>Firebase</span><span>Mobile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ═══ EDUCATION ═══ -->
+        <section id="education">
+            <div class="container">
+                <span class="section-eyebrow reveal">// 05 — education</span>
+                <h2 class="section-title reveal">Education</h2>
+                <div class="education-grid">
+                    <div class="education-item reveal-left" style="transition-delay:0.1s;">
+                        <h4>B.Tech — Information Technology</h4>
+                        <div class="school">Rajalakshmi Engineering College, Chennai</div>
+                        <div class="details"><span>2021 – 2025</span><span>CGPA 7.0</span></div>
+                    </div>
+                    <div class="education-item reveal-left" style="transition-delay:0.2s;">
+                        <h4>Higher Secondary Certificate (HSC)</h4>
+                        <div class="school">Bharathidasan Matriculation Hr Sec School, Kanchipuram</div>
+                        <div class="details"><span>2020 – 2021</span><span>80%</span></div>
+                    </div>
+                    <div class="education-item reveal-left" style="transition-delay:0.3s;">
+                        <h4>Secondary School (SSLC)</h4>
+                        <div class="school">Dr Natarajan Matric Hr Sec School</div>
+                        <div class="details"><span>2018 – 2019</span><span>83%</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ CONTACT ═══ -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="reveal">Let's work together</h2>
+                <p class="contact-sub reveal" style="transition-delay:0.1s;">Open to DevSecOps, Azure, and Cloud Security roles</p>
+                <div class="contact-links reveal" style="transition-delay:0.2s;">
+                    <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:manishrajk0503@gmail.com" class="contact-link">manishrajk0503@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">GitHub</span>
+                        <a href="https://github.com/Manishrajkannan" target="_blank" class="contact-link">@Manishrajkannan</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/manishraj-kannan/" target="_blank" class="contact-link">Manishraj Kannan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/Manishrajkannan" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/manishraj-kannan/" target="_blank">LinkedIn</a>
+                <a href="mailto:manishrajk0503@gmail.com">Email</a>
+            </div>
+            <p>© 2025 Manishraj Kannan &nbsp;·&nbsp; DevSecOps Engineer</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ─── Theme ─── */
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        if (localStorage.getItem('theme') === 'light') body.classList.add('light-mode');
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+        });
+
+        /* ─── Smooth scroll ─── */
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        /* ─── Header hide/show ─── */
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const cur = window.pageYOffset;
+            if (cur <= 0) header.style.transform = 'translateY(0)';
+            else if (cur > lastScroll && cur > 100) header.style.transform = 'translateY(-100%)';
+            else if (cur < lastScroll) header.style.transform = 'translateY(0)';
+            lastScroll = cur;
+        }, { passive: true });
+
+        /* ─── Cursor glow ─── */
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+        document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+        (function animateGlow() {
+            glowX += (mouseX - glowX) * 0.08;
+            glowY += (mouseY - glowY) * 0.08;
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            requestAnimationFrame(animateGlow);
+        })();
+
+        /* ─── Particle canvas ─── */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        for (let i = 0; i < 55; i++) particles.push({
+            x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+            size: Math.random() * 1.8 + 0.8, opacity: Math.random() * 0.45 + 0.1
+        });
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const base = body.classList.contains('light-mode') ? '80,80,180' : '180,180,255';
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${base},${p.opacity})`; ctx.fill();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+                    const d = Math.hypot(p.x - q.x, p.y - q.y);
+                    if (d < 115) {
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+                        ctx.strokeStyle = `rgba(${base},${0.1 * (1 - d / 115)})`;
+                        ctx.lineWidth = 0.5; ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        /* ─── Typewriter ─── */
+        const lines = ['Where DevOps', 'Meets Security', 'Excellence'];
+        const targets = ['typewriter-line1', 'typewriter-line2', 'typewriter-line3'];
+        let li = 0, ci = 0;
+        function typeNext() {
+            if (li >= lines.length) return;
+            const el = document.getElementById(targets[li]);
+            if (ci < lines[li].length) {
+                el.textContent += lines[li][ci++];
+                setTimeout(typeNext, 55 + Math.random() * 28);
+            } else { li++; ci = 0; if (li < lines.length) setTimeout(typeNext, 180); }
+        }
+        setTimeout(typeNext, 500);
+
+        /* ─── Scroll reveal ─── */
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal, .reveal-left').forEach(el => revealObs.observe(el));
+
+        /* ─── Counters ─── */
+        const counterObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                const el = e.target;
+                const target = parseInt(el.dataset.count);
+                const suffix = el.dataset.suffix || '';
+                let cur = 0; const step = target / 40;
+                const t = setInterval(() => {
+                    cur += step;
+                    if (cur >= target) { cur = target; clearInterval(t); }
+                    el.textContent = Math.floor(cur) + suffix;
+                }, 30);
+                counterObs.unobserve(el);
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.stat-number').forEach(el => counterObs.observe(el));
+
+        /* ─── Active nav ─── */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+        new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    navLinks.forEach(a => a.classList.remove('active-section'));
+                    const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+                    if (a) a.classList.add('active-section');
+                }
+            });
+        }, { threshold: 0.3 }).observe && sections.forEach(s => {
+            new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        navLinks.forEach(a => a.classList.remove('active-section'));
+                        const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+                        if (a) a.classList.add('active-section');
+                    }
+                });
+            }, { threshold: 0.3 }).observe(s);
+        });
+
+        /* ─── Magnetic buttons ─── */
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const r = this.getBoundingClientRect();
+                const dx = (e.clientX - r.left - r.width / 2) * 0.25;
+                const dy = (e.clientY - r.top - r.height / 2) * 0.25;
+                this.style.transform = `translate(${dx}px,${dy}px) translateY(-2px)`;
+            });
+            btn.addEventListener('mouseleave', function() { this.style.transform = ''; });
+        });
+
+        /* ─── Reduced motion ─── */
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.reveal, .reveal-left').forEach(el => el.classList.add('revealed'));
+        }
+    </script>
+</body>
+</html>
